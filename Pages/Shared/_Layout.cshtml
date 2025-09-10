@@ -9,6 +9,10 @@
     <link rel="stylesheet" href="~/Supervision4x4_Difusion.styles.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/lib/viewerjs/viewer.min.css" />
     <link rel="stylesheet" href="~/css/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/lib/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css" />
+
 </head>
 <body>
     <header>
@@ -28,17 +32,14 @@
                     <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                         <ul class="navbar-nav flex-grow-1">
                             <li class="nav-item">
-                                <a class="nav-link text-white" asp-area="" asp-page="/Fortalezas"><i class="bi bi-shield-check"></i> Fortalezas</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-white" asp-area="" asp-page="/Debilidades"><i class="bi bi-x-circle"></i> Debilidades</a>
+                                <a class="nav-link text-white" asp-area="" asp-page="/Index">Blindaje Sureste</a>
                             </li>
                         </ul>
                     </div>
-                </div>
+                </div>  
 
                 <a class="navbar-brand text-white" asp-area="" asp-page="/Index">
-                    DIFUSION 4X4
+                    Sitio de Difusión
                 </a>
 
             </div>
@@ -60,6 +61,8 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     <script src="~/lib/viewerjs/viewer.min.js"></script>
+    <script src="~/lib/leaflet/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>

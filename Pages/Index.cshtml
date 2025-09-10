@@ -4,18 +4,90 @@
     ViewData["Title"] = "Inicio";
 }
 
-<div class="container mt-5 text-center">
-    <h1 class="display-4">Bienvenido al Módulo de Difusión de Blindaje Sureste</h1>
+<style>
+    .full-bleed-map {
+        position: relative;
+        width: 100vw;
+        margin-left: calc(-50vw + 50%);
+    }
 
-    <div class="row">
-        <div class="col-md-4">
-            <div class="card shadow-sm">
+    #map {
+        width: 100vw;
+        height: 35vh; 
+    }
+</style>
+
+
+<div class="container mt-4 text-center">
+    <h2>@Model.TotalesBD.TotalSupervisiones Supervisiones Ejecutadas</h2>
+</div>
+<div class="full-bleed-map">
+    <div id="map"></div>
+</div>
+
+<div class="container mt-5 text-center">
+    <div class="row row-cols-1 row-cols-md-4 g-4">
+        <div class="col">
+            <div class="card h-100 shadow-sm">
                 <div class="card-body">
-                    <h5 class="card-title">Fortalezas</h5>
+                    <h5 class="card-title">@Model.TotalesBD.TotalEvidencias Evidencias <i class="bi bi-card-image"></i></h5>
+                    <p class="card-text">Evidencias capturadas durante las supervisiones</p>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">@Model.TotalesBD.TotalFortalezas Fortalezas <i class="bi bi-shield-check"></i></h5>
                     <p class="card-text">Consulta las buenas prácticas detectadas durante las supervisiones.</p>
                     <a href="/Fortalezas" class="btn btn-primary">Ver fortalezas</a>
                 </div>
             </div>
         </div>
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">@Model.TotalesBD.TotalDebilidades Debilidades <i class="bi bi-shield-exclamation"></i></h5>
+                    <p class="card-text">Consulta las debilidades detectadas durante las supervisiones.</p>
+                    <a href="/Debilidades" class="btn btn-primary">Ver debilidades</a>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">@Model.TotalesBD.TotalUsuarios Usuarios <i class="bi bi-people"></i></h5>
+                    <p class="card-text">Usuarios activos en los ultimos 30 días</p>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
+<script type="text/javascript">
+
+    var mapa;
+    
+    document.addEventListener("DOMContentLoaded", function () {
+        mapa = L.map('map').setView([17.5, -95.5], 7); //DIVISION SURESTE
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 18,
+        }).addTo(mapa);
+
+        var ubicaciones = @Html.Raw(Model.UbicacionesJSON);
+
+        var markers = L.markerClusterGroup();
+
+        ubicaciones.forEach(function (u) {
+            var marker = L.marker([u.Latitud, u.Longitud])
+                .bindPopup(u.Nombre);
+            markers.addLayer(marker);
+        });
+
+        mapa.addLayer(markers);
+
+        setTimeout(function () {
+            mapa.invalidateSize();
+        }, 300);
+    });
+</script>
